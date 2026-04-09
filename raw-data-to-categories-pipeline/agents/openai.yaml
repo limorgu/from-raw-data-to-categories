@@ -1,0 +1,4 @@
+interface:
+  display_name: "Raw Data To Categories"
+  short_description: "Run the staged book categorization pipeline"
+  default_prompt: "Use $raw-data-to-categories-pipeline to run or inspect the staged raw-data-to-categories workflow."

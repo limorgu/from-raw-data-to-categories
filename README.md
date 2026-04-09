@@ -1,84 +1,55 @@
-# Job Search Resume Pipeline
+# From Raw Data To Categories
 
-This repository contains a reusable Codex skill for a two-stage job search workflow:
+This repository contains the stable Codex skill version of the raw-data-to-categories pipeline we iterated on locally.
 
-- Stage 1: find likely-fit roles from a resume and return links, fit estimates, strengths, and gaps
-- Stage 2: adapt a resume truthfully for a chosen role and generate:
-  - export-ready resume text
-  - resume PDF
-  - export-ready cover letter text
-  - cover letter PDF
+The pipeline is a staged book-processing workflow:
 
-## Repository Layout
+- Stage 0: initialize a timestamped run workspace
+- Stage 1: build an intake library from raw book photos plus existing OCR JSON
+- Stage 2: run worker extraction against the configured taxonomy
+- Stage 3: run rule-based judge audit
+- Stage 4: build analytics and relationship outputs
+- Stage 5: generate human-facing reports and dashboards
+- Stage 6: export PASS-only ground truth
+- Stage 7: benchmark the worker against an alternate extractor
 
-- `job-search-resume-pipeline/`
-  The actual Codex skill folder.
+## Main Skill
+
+- [raw-data-to-categories-pipeline/SKILL.md](/Users/limorkissos/Documents/from-raw-data-to-categories/raw-data-to-categories-pipeline/SKILL.md)
 
 ## Install
 
-Clone this repository, then either copy or symlink the skill into your Codex skills directory.
+Copy or symlink `raw-data-to-categories-pipeline/` into your Codex skills directory.
 
 Example:
 
 ```bash
 mkdir -p "${HOME}/.codex/skills"
-ln -s "/absolute/path/to/from-raw-data-to-categories/job-search-resume-pipeline" "${HOME}/.codex/skills/job-search-resume-pipeline"
+ln -s "/absolute/path/to/from-raw-data-to-categories/raw-data-to-categories-pipeline" "${HOME}/.codex/skills/raw-data-to-categories-pipeline"
 ```
-
-If you already keep your skills in another folder, copy or symlink the `job-search-resume-pipeline` directory there instead.
 
 ## Configure
 
-Create personal working files from the templates:
+Create local config files from the templates:
 
 ```bash
-cp job-search-resume-pipeline/profile/master-resume.template.txt job-search-resume-pipeline/profile/master-resume.txt
-cp job-search-resume-pipeline/profile/preferences.template.md job-search-resume-pipeline/profile/preferences.md
+cp raw-data-to-categories-pipeline/config/project_config.template.json raw-data-to-categories-pipeline/config/project_config.json
+cp raw-data-to-categories-pipeline/config/domain_config.template.json raw-data-to-categories-pipeline/config/domain_config.json
 ```
 
 Then edit:
 
-- `job-search-resume-pipeline/profile/master-resume.txt`
-- `job-search-resume-pipeline/profile/preferences.md`
+- `raw-data-to-categories-pipeline/config/project_config.json`
+- `raw-data-to-categories-pipeline/config/domain_config.json`
 
-## Use In Codex Chat
+## Use In Codex
 
-Do not run the skill from a normal shell prompt.
+Use the skill from Codex chat, not from a plain shell prompt.
 
-Use it from Codex chat in VS Code or the Codex app.
-
-### Stage 1
+Examples:
 
 ```text
-Use $job-search-resume-pipeline. find me a job
+Use $raw-data-to-categories-pipeline. Run stage 0 and stage 1 for this workspace.
+Use $raw-data-to-categories-pipeline. Run the full pipeline for one book.
+Use $raw-data-to-categories-pipeline. Update the taxonomy and explain which outputs change.
 ```
-
-### Stage 2
-
-```text
-Use $job-search-resume-pipeline. adapt resume for this role
-```
-
-Then paste:
-
-- the role link or job description
-- your current resume text when asked
-
-If you prefer the stored resume:
-
-```text
-Use $job-search-resume-pipeline. adapt resume for this role and use my stored master resume
-```
-
-## Outputs
-
-Generated files are written to:
-
-- `job-search-resume-pipeline/outputs/`
-
-Typical outputs:
-
-- `company-role-resume.txt`
-- `company-role-resume.pdf`
-- `company-role-cover-letter.txt`
-- `company-role-cover-letter.pdf`
