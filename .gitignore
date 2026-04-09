@@ -1,0 +1,4 @@
+job-search-resume-pipeline/outputs/*
+!job-search-resume-pipeline/outputs/.gitkeep
+job-search-resume-pipeline/profile/master-resume.txt
+job-search-resume-pipeline/profile/preferences.md
